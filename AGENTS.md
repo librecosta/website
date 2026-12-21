@@ -22,7 +22,7 @@ Read the relevant source and configuration for current behavior. Use the creativ
 - Preserve native, reversible scroll and a single camera writer in the render loop. Keep reduced motion and readable HTML fallback available. Clean up listeners, animation handles, and GPU resources.
 - Follow Monumental Precision and World First, Detail Later. Judge form, scale, composition, and light in a real browser before investing in fine assets. Keep the interface a restrained Silent Instrument and preserve the approved Witness Core narrative.
 - Run `pnpm check` for repository verification. Use the browser for interaction and visual changes, and include the relevant evidence in the handoff.
-- Preserve user changes and normal Git history. Keep commits, pushes, and deployment within the current request's authorization. Keep `pre-master` and `master` outside the scope of work on `develop`.
+- Preserve user changes and normal Git history. Keep commits, pushes, and deployment within the current request's authorization. Use `develop` → pull request → `master`. Merge authorized releases with a merge commit after CI passes, then fast-forward `develop` to the release commit.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

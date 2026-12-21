@@ -12,6 +12,12 @@
 - For visual or interaction changes, use the [home page](http://127.0.0.1:3000/) and the [development debug view](http://127.0.0.1:3000/?debug=1) as appropriate. Check the relevant camera stops and viewport sizes. Exercise forward and reverse scrolling, reduced motion, and HTML fallback when the change touches them.
 - Report what changed, the checks that ran, and any decisions or limits the reviewer should know. Review the diff and any staged file list before committing. When the task calls for a review first, hand off the working tree without committing or pushing.
 
+## Release branches
+
+- Work on `develop`. Merge the latest `origin/master` into it when needed, preserving both histories. Resolve conflicts before verifying the release.
+- Open a pull request from `develop` to `master`. Verify both regional exports and wait for CI. With release authorization, use a merge commit. Pushing to `master` through the merge starts both existing hosting integrations.
+- Fetch the merged commit and fast-forward `develop` to it. If development advanced during review, preserve the new work and reconcile it without force-pushing. Verify both production origins as described in the [publication guide](../docs/publication-deployment.md).
+
 ## Assets and history
 
 - Establish geometry, scale, composition, and light before detailed surface work. Prefer procedural techniques for terrain, repeated structures, layout, sky, atmosphere, and moving effects. Use Blender for distinct geometry or necessary offline baking. Review the result in the browser when it affects the site.

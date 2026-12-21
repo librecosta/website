@@ -3,6 +3,5 @@ export const operator = {
   nameZh: '成都远岸开物科技有限公司',
   email: 'contact@librecosta.com',
   accountUrl: 'https://accounts.librecosta.com/',
-  // Set an approved ISO calendar date for each document before publication.
-  effectiveDates: { privacy: null, terms: null } as Record<'privacy' | 'terms', string | null>,
+  effectiveDates: { privacy: '2026-12-22', terms: '2026-12-22' },
 };

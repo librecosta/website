@@ -246,6 +246,13 @@ export async function verifyExport(directory, publication) {
     if (isServicePage(page)) {
       const main = decodeHtml(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');
       const sections = serviceCopy[locale][page];
+      if (page !== 'accounts') {
+        const date = operator.effectiveDates[page];
+        const label = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+        if (!main.includes(`<time dateTime="${date}">${label}</time>`)) {
+          throw new Error(`Incorrect effective date in ${file}.`);
+        }
+      }
       if (sections.length !== serviceCopy.en[page].length ||
         sections.flat().some(text => !text.trim() || !main.includes(text)) ||
         !main.includes(`href="mailto:${operator.email}"`) ||

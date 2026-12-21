@@ -9,7 +9,7 @@ Both deployments use the same Next.js static export. CN exports eight pages in C
 
 ## Git and build settings
 
-The production branch is `master` in `librecosta/website`. Promote changes through pull requests from `develop` to `pre-master`, then from `pre-master` to `master`. Keep hosted release-candidate previews private.
+The production branch is `master` in `librecosta/website`. Open a pull request from `develop` directly to `master`. The [PR workflow](../.github/workflows/verify-publication.yml) verifies both regional exports without deploying. After checks pass, use a merge commit, then fast-forward `develop` to the merged `master`. Cloudflare and EdgeOne publish automatically from `master`. Keep hosted release-candidate previews private.
 
 Pin Node **24.18.0** in both managed builds. Makers lists pnpm 6–11 for its bundled installation. Using npm's executable launcher selects pnpm 12.8.1 and keeps the existing lockfile. [Workers build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) · [Makers build guide](https://pages.edgeone.ai/document/build-guide)
 
