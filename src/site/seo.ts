@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { publicationIndexingEnabled } from '../../config/publications/indexing.ts';
+import { operator } from './operator.ts';
 import { siteCopy } from './content.ts';
-import { homePage, localeIds, pagePath, sitePages, type Locale, type Publication, type SitePage } from './locale-contract.ts';
+import { homePage, isServicePage, localeIds, pagePath, sitePages, type Locale, type Publication, type SitePage } from './locale-contract.ts';
 import { publications } from './publication-catalog.ts';
 import { isPublicationPreview } from './publication-config.ts';
 
@@ -9,7 +10,7 @@ const openGraphLocales: Record<Locale, string> = {
   zh: 'zh_CN', en: 'en_US', ja: 'ja_JP', de: 'de_DE', fr: 'fr_FR', es: 'es_ES',
 };
 
-const owner = (locale: Locale) => publications[locale === 'zh' ? 'cn' : 'intl'];
+const owner = (page: SitePage, locale: Locale) => publications[!isServicePage(page) && locale === 'zh' ? 'cn' : 'intl'];
 
 export const brandIcons: Metadata['icons'] = {
   icon: [
@@ -24,7 +25,7 @@ export function indexingAllowed(publication: Publication) {
 }
 
 function canonicalUrl(page: SitePage, locale: Locale) {
-  const preferred = owner(locale);
+  const preferred = owner(page, locale);
   if (!preferred.origin || !preferred.publishedLocales.includes(locale)) {
     throw new Error(`Missing canonical publication for ${locale}.`);
   }
@@ -46,8 +47,9 @@ export function pageSeo(page: SitePage, locale: Locale, publication: Publication
   const { metadata } = copy;
   const titles = { world: copy.world.title, about: metadata.aboutTitle, works: metadata.worksTitle, contact: metadata.contactTitle };
   const descriptions = { world: metadata.world, about: metadata.about, works: metadata.works, contact: copy.contact.intro };
-  const title = `${titles[page]} | LibreCosta`;
-  const description = descriptions[page];
+  const heading = isServicePage(page) ? copy.services[page].title : titles[page];
+  const title = page === 'accounts' ? heading : `${heading} | LibreCosta`;
+  const description = isServicePage(page) ? copy.services[page].description : descriptions[page];
   const image = `${publication.origin ?? ''}/og/librecosta-default.png`;
   const alternates = indexingAllowed(publication) ? pageAlternates(page, locale) : undefined;
   return {
@@ -61,8 +63,9 @@ export function pageSeo(page: SitePage, locale: Locale, publication: Publication
 }
 
 export function sitemapXml(publication: Publication) {
-  const urls = publication.publishedLocales.filter(locale => owner(locale).id === publication.id)
-    .flatMap(locale => sitePages.map(page => `  <url><loc>${canonicalUrl(page, locale)}</loc></url>`));
+  const urls = publication.publishedLocales.flatMap(locale => sitePages(publication.id)
+    .filter(page => owner(page, locale).id === publication.id)
+    .map(page => `  <url><loc>${canonicalUrl(page, locale)}</loc></url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
@@ -81,7 +84,7 @@ export function websiteSchema(publication: Publication) {
       {
         '@type': 'Organization', '@id': organization, name: 'LibreCosta',
         legalName: siteCopy.en.about.profile.company, alternateName: '远岸开物',
-        url: `${canonicalOrigin}/`, email: 'contact@librecosta.com',
+        url: `${canonicalOrigin}/`, email: operator.email,
         logo: `${canonicalOrigin}/brand/librecosta-logo-512.png`,
       },
       {

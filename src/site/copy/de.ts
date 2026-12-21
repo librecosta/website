@@ -1,6 +1,13 @@
+import { operator } from '../operator.ts';
 import type { SiteCopy } from './types';
 
 export const de = {
+  services: {
+    accounts: { title: 'LibreCosta Account', description: 'Ein Konto verbindet Sie mit den Produkten und Diensten von LibreCosta.' },
+    privacy: { title: 'Datenschutzerklärung', description: 'So verarbeiten wir Ihre Daten auf der LibreCosta-Website, in LibreCosta Account und in Diensten, die auf diese Erklärung verweisen.' },
+    terms: { title: 'Nutzungsbedingungen', description: 'Diese Bedingungen gelten für die LibreCosta-Website, LibreCosta Account und Dienste, die auf diese Bedingungen verweisen.' },
+    manage: 'Konto verwalten', effective: 'Gültig ab', links: 'Konto und Rechtliches',
+  },
   shared: {
     language: 'Sprache', pending: 'Noch nicht verfügbar', navigation: 'Seitennavigation', home: 'Startseite von LibreCosta',
     social: 'Soziale Medien', newTab: ' (öffnet sich in einem neuen Tab)', blogNewTab: ' (öffnet sich in einem neuen Tab)',
@@ -39,7 +46,7 @@ export const de = {
     opening: { brand: 'LibreCosta', description: 'Produktivitätswerkzeuge und digitale Erlebnisse.', explore: 'LibreCosta entdecken' },
     studio: { label: 'VON NÜTZLICHER SOFTWARE ZU KREATIVEN ERLEBNISSEN', first: 'Wir gehen von realen Bedürfnissen aus und lassen immer Raum für Neugier.', second: 'Jedes Werkzeug und jedes Experiment bringt eine Idee ihrer Umsetzung einen Schritt näher.' },
     profile: {
-      title: 'Über LibreCosta', brand: 'Marke:', operator: 'Betreiber:', company: 'Chengdu Yuanan Kaiwu Technology Co., Ltd.',
+      title: 'Über LibreCosta', brand: 'Marke:', operator: 'Betreiber:', company: operator.name,
       first: 'LibreCosta entwickelt Software für Communitys, Kreative und Entwickler. Dazu gehören Onlinedienste, Produktivitätswerkzeuge und selbst gehostete Open-Source-Systeme. Wir erkunden auch Webinteraktion, Grafiktechnologie und digitale Erlebnisse.',
       second: 'Auf GitHub pflegen wir Open-Source-Projekte. Auf GopherAtlas teilen wir Fachartikel, Experimente und Entwicklungsnotizen. Zusammen dokumentieren sie, was wir entwickeln und welche Entscheidungen wir dabei treffen.',
     },
@@ -81,7 +88,7 @@ export const de = {
       gopheratlas: { category: 'Fachpublikation', island: 'Seitenhafen', description: 'Fachartikel zu Go und Notizen zu Experimenten des LibreCosta-Teams.', alt: 'Wortmarke von GopherAtlas auf dunklem Grund' },
     },
   },
-  contact: { title: 'KONTAKT', intro: 'Ob für eine Zusammenarbeit oder zum Austausch: Wir freuen uns auf deine Nachricht.', emailLabel: 'E-Mail schreiben an contact@librecosta.com' },
+  contact: { title: 'KONTAKT', intro: 'Ob für eine Zusammenarbeit oder zum Austausch: Wir freuen uns auf deine Nachricht.', emailLabel: `E-Mail schreiben an ${operator.email}` },
   metadata: {
     world: 'Erkunde The Expanse, den ersten interaktiven Akt von LibreCosta.',
     about: 'LibreCosta entwickelt Software für Communitys, Kreative und Entwickler.',

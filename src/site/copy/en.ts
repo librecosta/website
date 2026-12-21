@@ -1,6 +1,13 @@
+import { operator } from '../operator.ts';
 import type { SiteCopy } from './types';
 
 export const en = {
+  services: {
+    accounts: { title: 'LibreCosta Account', description: 'One account connects you to LibreCosta products and services.' },
+    privacy: { title: 'Privacy Policy', description: 'How we use your information on the LibreCosta website, in LibreCosta Account and in services that refer to this policy.' },
+    terms: { title: 'Terms of Service', description: 'These terms govern the LibreCosta website, LibreCosta Account and services that refer to these terms.' },
+    manage: 'Manage account', effective: 'Effective date', links: 'Account and policies',
+  },
   shared: {
     language: 'Language', pending: 'Unavailable', navigation: 'Site Navigation', home: 'LibreCosta home',
     social: 'Social Media', newTab: ' (Opens in a New Tab)', blogNewTab: ' (Opens in a New Tab)',
@@ -39,7 +46,7 @@ export const en = {
     opening: { brand: 'LibreCosta', description: 'Productivity tools and digital experiences.', explore: 'Explore LibreCosta' },
     studio: { label: 'FROM USEFUL SOFTWARE TO CREATIVE EXPERIENCES', first: 'We start with real needs and always leave room for curiosity.', second: 'Every tool and every experiment brings an idea one step closer to reality.' },
     profile: {
-      title: 'About LibreCosta', brand: 'Brand:', operator: 'Operated by:', company: 'Chengdu Yuanan Kaiwu Technology Co., Ltd.',
+      title: 'About LibreCosta', brand: 'Brand:', operator: 'Operated by:', company: operator.name,
       first: 'LibreCosta builds software for communities, creators, and developers—from online services and productivity tools to self-hosted open-source systems. We also explore web interaction, graphics technology, and digital experiences.',
       second: 'We maintain open-source projects on GitHub and share technical articles, experiments, and engineering notes through GopherAtlas. Together, they document what we build and the decisions we make along the way.',
     },
@@ -81,7 +88,7 @@ export const en = {
       gopheratlas: { category: 'Technical Publishing', island: 'Page Harbor', description: 'Go engineering articles and experiment notes from the LibreCosta team.', alt: 'GopherAtlas wordmark on a dark background' },
     },
   },
-  contact: { title: 'CONTACT', intro: "For collaborations or conversations, we'd love to hear from you.", emailLabel: 'contact@librecosta.com' },
+  contact: { title: 'CONTACT', intro: "For collaborations or conversations, we'd love to hear from you.", emailLabel: operator.email },
   metadata: {
     world: 'Explore The Expanse, the first interactive act on the LibreCosta website.',
     about: 'LibreCosta builds software for communities, creators, and developers.',

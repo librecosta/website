@@ -1,3 +1,4 @@
+import type { ServicePage } from '../locale-contract';
 import type { ProjectId } from '@/components/project-previews';
 import type { ObservationId, WitnessId } from '@/components/expanse/narrative';
 
@@ -9,6 +10,9 @@ export type ProjectAction = 'source' | 'releases' | 'docs' | 'usage' | 'project'
 export type ErrorScreenKind = 'notFound' | 'request' | 'server';
 
 export type SiteCopy = {
+  services: Record<ServicePage, { title: string; description: string }> & {
+    manage: string; effective: string; links: string;
+  };
   shared: {
     language: string; pending: string; navigation: string; home: string; social: string; newTab: string; blogNewTab: string;
     siteSwitch: { label: string; cn: string; intl: string; fallback: `${string}{language}${string}` };

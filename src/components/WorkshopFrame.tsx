@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { stagger, useAnimate } from 'motion/react';
 import { useSiteCopy, useSiteLocale } from '@/site/LocaleProvider';
 import { usesOriginalLayout } from '@/site/content';
-import type { Locale, SitePage } from '@/site/locale-contract';
+import { isServicePage, type Locale, type SitePage } from '@/site/locale-contract';
 import { PublicationCompliance } from './PublicationCompliance';
 import { InstrumentCorners, InstrumentHeader, InstrumentSocialLinks } from './expanse/ExpanseInstrument';
 import instrument from './expanse/expanse.module.css';
@@ -59,7 +59,7 @@ export function WorkshopFrame({ route, reduced, className, sectionNav, scrollGau
   children: ReactNode;
 }) {
   const { dossier, nav } = useSiteCopy().shared;
-  const page = route && route !== 'world' ? dossiers[route] : undefined;
+  const page = route && route !== 'world' && !isServicePage(route) ? dossiers[route] : undefined;
   const entry: DossierEntry | undefined = statusDossier ?? (page ? {
     id: page.id,
     title: nav[page.title],

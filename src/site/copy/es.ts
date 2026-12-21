@@ -1,6 +1,13 @@
+import { operator } from '../operator.ts';
 import type { SiteCopy } from './types';
 
 export const es = {
+  services: {
+    accounts: { title: 'LibreCosta Account', description: 'Una sola cuenta te conecta con los productos y servicios de LibreCosta.' },
+    privacy: { title: 'Política de privacidad', description: 'Así tratamos tus datos en el sitio web de LibreCosta, en LibreCosta Account y en los servicios que remiten a esta política.' },
+    terms: { title: 'Términos de servicio', description: 'Estos términos se aplican al sitio web de LibreCosta, a LibreCosta Account y a los servicios que remiten a estos términos.' },
+    manage: 'Gestionar mi cuenta', effective: 'Fecha de entrada en vigor', links: 'Cuenta y políticas',
+  },
   shared: {
     language: 'Idioma', pending: 'No disponible', navigation: 'Navegación del sitio', home: 'Inicio de LibreCosta',
     social: 'Redes sociales', newTab: ' (se abre en una pestaña nueva)', blogNewTab: ' (se abre en una pestaña nueva)',
@@ -39,7 +46,7 @@ export const es = {
     opening: { brand: 'LibreCosta', description: 'Herramientas de productividad y experiencias digitales.', explore: 'Descubrir LibreCosta' },
     studio: { label: 'DEL SOFTWARE ÚTIL A LAS EXPERIENCIAS CREATIVAS', first: 'Partimos de necesidades reales y siempre dejamos espacio para la curiosidad.', second: 'Cada herramienta y cada experimento acercan una idea un paso más a la realidad.' },
     profile: {
-      title: 'Acerca de LibreCosta', brand: 'Marca:', operator: 'Gestionado por:', company: 'Chengdu Yuanan Kaiwu Technology Co., Ltd.',
+      title: 'Acerca de LibreCosta', brand: 'Marca:', operator: 'Gestionado por:', company: operator.name,
       first: 'LibreCosta crea software para comunidades, creadores y desarrolladores: desde servicios en línea y herramientas de productividad hasta sistemas de código abierto que puedes alojar por tu cuenta. También exploramos la interacción web, las tecnologías gráficas y las experiencias digitales.',
       second: 'Mantenemos proyectos de código abierto en GitHub y compartimos artículos técnicos, experimentos y notas de ingeniería en GopherAtlas. Así documentamos lo que creamos y las decisiones que tomamos por el camino.',
     },
@@ -81,7 +88,7 @@ export const es = {
       gopheratlas: { category: 'Publicación técnica', island: 'Puerto de las Páginas', description: 'Artículos técnicos sobre Go y notas de experimentos del equipo de LibreCosta.', alt: 'Marca denominativa de GopherAtlas sobre fondo oscuro' },
     },
   },
-  contact: { title: 'CONTACTO', intro: 'Ya sea para colaborar o para conversar, nos encantará saber de ti.', emailLabel: 'Escribir a contact@librecosta.com' },
+  contact: { title: 'CONTACTO', intro: 'Ya sea para colaborar o para conversar, nos encantará saber de ti.', emailLabel: `Escribir a ${operator.email}` },
   metadata: {
     world: 'Explora The Expanse, el primer acto interactivo del sitio de LibreCosta.',
     about: 'LibreCosta desarrolla software para comunidades, creadores y desarrolladores.',

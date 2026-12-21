@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { domAnimation, LazyMotion, m, useReducedMotion } from 'motion/react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useSiteAudio } from '@/components/audio/AudioProvider';
-import { homePage, localeIds, locales, pagePath, type Locale, type SitePage } from './locale-contract';
+import { homePage, isServicePage, localeIds, locales, pagePath, type Locale, type SitePage } from './locale-contract';
 import { useSiteCopy, useSiteLocale } from './LocaleProvider';
 import { publications } from './publication-catalog';
 import styles from './language-menu.module.css';
@@ -21,7 +21,7 @@ export function LanguageMenu({ page, reduced, onLocaleChange }: {
   const choices = localeIds.filter(choice => publication.publishedLocales.includes(choice));
   const target = publications[publication.id === 'cn' ? 'intl' : 'cn'];
   const targetLocale = target.publishedLocales.includes(locale) ? locale : target.defaultLocale;
-  const targetPath = pagePath(page ?? homePage(target.id), targetLocale, target);
+  const targetPath = pagePath(page && !isServicePage(page) ? page : homePage(target.id), targetLocale, target);
   const { cue } = useSiteAudio();
   const copy = useSiteCopy().shared;
   const reduceMotion = useReducedMotion();

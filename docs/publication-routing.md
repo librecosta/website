@@ -2,7 +2,7 @@
 
 ## Region and locale
 
-`config/publications/cn.json` and `intl.json` define the region, default locale, production Origin, and published locales. `src/site/locale-contract.ts` defines the six supported locales and maps the four logical pages to regional paths. The default locale has no prefix. Other published locales add their prefix. Locale is selected by the path and region by the build.
+`config/publications/cn.json` and `intl.json` define the region, default locale, production Origin, and published locales. `src/site/locale-contract.ts` defines the six supported locales and maps the four shared pages to regional paths. The default locale has no prefix. Other published locales add their prefix. Locale is selected by the path and region by the build.
 
 | Region | Locales | ABOUT | WORLD | WORKS | CONTACT |
 | --- | --- | --- | --- | --- | --- |
@@ -10,6 +10,8 @@
 | CN | `en` | `/en/` | `/en/world/` | `/en/works/` | `/en/contact/` |
 | INTL | `en` | `/about/` | `/` | `/works/` | `/contact/` |
 | INTL | `zh`, `ja`, `de`, `fr`, `es` | `/<locale>/about/` | `/<locale>/` | `/<locale>/works/` | `/<locale>/contact/` |
+
+INTL also publishes `/accounts/`, `/privacy/` and `/terms/` in all six languages with the same prefix rules. CONTACT links to them. Each language, including Chinese, has its canonical URL on INTL. The site switch on these pages opens the CN home page using the usual language fallback.
 
 The language menu shows the languages published in its region and keeps the current page. Its site link keeps the logical page and uses the selected language if the destination supports it. Otherwise it identifies the destination site's default language. The exported 404 uses the build's default language for its initial document and reads a recognized prefix from the requested path once JavaScript runs. The home link then points to that language within the same region. The path always determines the language on valid pages.
 
@@ -32,6 +34,7 @@ Each file in `src/site/copy/` satisfies the shared `SiteCopy` type. Site pages c
 | WORKS | Project dossier types, descriptions, status, image alternatives, link labels, and carousel and island controls |
 | ABOUT | Opening, Studio, Collections, Practice, Closing, section navigation, and accessibility labels |
 | CONTACT | Message and control labels, with the existing contact destinations |
+| Account and legal (INTL) | Titles and links in SiteCopy, static body sections in `src/site/copy/services/`, operator details and approved dates in `src/site/operator.ts` |
 | Shared UI | Language menu strings, navigation and social labels, dossiers, and audio control labels |
 
 See the [P1-C terminology and verification record](./localization-review.md).

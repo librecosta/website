@@ -1,9 +1,10 @@
 import { homePage, locales, pagePath, sitePages, type Locale, type Publication } from './locale-contract.ts';
+import { operator } from './operator.ts';
 import { pageSeo } from './seo.ts';
 
 export const securityTextPath = '.well-known/security.txt';
 export const baiduVerificationFile = 'baidu_verify_codeva-VqPM8zReFt.html';
-export const securityContact = 'Contact: mailto:contact@librecosta.com';
+export const securityContact = `Contact: mailto:${operator.email}`;
 export const securityLifetimeMs = 180 * 24 * 60 * 60 * 1000;
 
 export function securityText() {
@@ -14,7 +15,7 @@ export function securityText() {
 export function llmsText(publication: Publication) {
   const china = publication.id === 'cn';
   const home = homePage(publication.id);
-  const pages = [home, ...sitePages.filter(page => page !== home)];
+  const pages = [home, ...sitePages(publication.id).filter(page => page !== home)];
   const main = publication.defaultLocale;
   const otherLanguages = publication.publishedLocales.filter(locale => locale !== main);
   const list = (locale: Locale, descriptions = false) => pages.map(page => {

@@ -5,7 +5,7 @@ import { useSiteAudio } from '@/components/audio/AudioProvider';
 import { PublicationCompliance } from '@/components/PublicationCompliance';
 import { usesOriginalLayout } from '@/site/content';
 import { LanguageMenu } from '@/site/LanguageMenu';
-import { homePage, pagePath, type Locale, type SitePage } from '@/site/locale-contract';
+import { homePage, isServicePage, pagePath, type Locale, type SitePage } from '@/site/locale-contract';
 import { useSiteCopy, useSiteLocale } from '@/site/LocaleProvider';
 import { ExpanseSoundToggle } from './ExpanseAudio';
 import { EncryptedLabel, useEncryptedText } from './EncryptedText';
@@ -147,10 +147,14 @@ export function InstrumentHeader({ reduced, soundToggle, gauge, currentPage = 'w
   const { locale, publication } = useSiteLocale();
   const { shared: copy, world: { audio } } = useSiteCopy();
   const href = (page: SitePage) => pagePath(page, locale, publication);
+  // The static export has no separate home-page segment for speculative prefetch.
+  const skipHomePrefetch = publication.id === 'intl' && currentPage &&
+    (currentPage === 'contact' || isServicePage(currentPage));
   const brand = useEncryptedText('LIBRECOSTA', reduced);
   return <header className={className ? `${styles.instrumentHeader} ${className}` : styles.instrumentHeader}>
     <div className={styles.brandCluster}>
-      <Link href={href(homePage(publication.id))} className={styles.brand} aria-label={copy.home}
+      <Link href={href(homePage(publication.id))} prefetch={skipHomePrefetch ? false : null}
+        className={styles.brand} aria-label={copy.home}
         onPointerEnter={event => { if (event.pointerType === 'mouse') { cue('hover'); brand.play(); } }}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) brand.play(); }}
         onClick={() => cue('click')}><span className={styles.brandMark} aria-hidden="true" /><Wordmark noise={brand.noise} /></Link>
