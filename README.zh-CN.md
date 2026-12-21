@@ -44,6 +44,8 @@ pnpm preview
 
 使用 `pnpm preview cn` 或 `pnpm preview intl` 预览对应静态产物。构建后、发布前运行 `pnpm check:release cn` 或 `pnpm check:release intl`。CN 包含中文与英语。INTL 包含中文、英语、日语、德语、法语和西班牙语。详见[地区与路由契约](docs/publication-routing.md)及[部署设置和发布前置条件](docs/publication-deployment.md)。
 
+国际站 CONTACT 页提供 LibreCosta 账号（`/accounts/`）、隐私政策（`/privacy/`）和服务条款（`/terms/`）入口。使用 `pnpm build:intl` 和 `pnpm preview intl` 预览。
+
 ## 项目文档
 
 - [Agent 入口](AGENTS.md)、[架构说明](.agents/architecture.md)和[协作手册](.agents/playbook.md)

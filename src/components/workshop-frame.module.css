@@ -39,8 +39,8 @@
   content: '';
 }
 
-.shades::before { top: 0; height: calc(var(--edge-top) + 82px); background: linear-gradient(var(--workshop-base) 60%, transparent); }
-.shades::after { bottom: 0; height: calc(var(--edge-bottom) + 65px); background: linear-gradient(0deg, var(--workshop-base) 48%, transparent); }
+.shades::before { top: 0; height: calc(var(--edge-top) + 82px); background: linear-gradient(var(--workshop-base) var(--header-shade, 60%), transparent); }
+.shades::after { bottom: 0; height: calc(var(--edge-bottom) + 65px); background: linear-gradient(0deg, var(--workshop-base) var(--footer-shade, 48%), transparent); }
 .frame .header { grid-template-areas: 'brand locale nav'; grid-template-columns: minmax(0, 1fr) auto auto; }
 .header a[aria-current='page'] { color: var(--instrument-ink); }
 

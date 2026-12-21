@@ -1,0 +1,101 @@
+.frame {
+  --header-shade: 85%;
+  --footer-shade: 80%;
+}
+
+.reader {
+  --links-alignment: flex-start;
+  --top: max(8rem, 16svh);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(3rem, 7vw, 8rem);
+  max-width: 84rem;
+  padding: var(--top) max(6vw, 3rem) 9rem;
+  overflow-wrap: anywhere;
+}
+
+.summary { container-type: inline-size; }
+
+.summary h1 {
+  font-size: clamp(2.65rem, 4.6vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.summary h1:lang(de) { font-size: clamp(1.5rem, 9.35cqi, 3.5rem); }
+.summary h1:lang(fr) { font-size: clamp(2rem, 13cqi, 4rem); }
+
+.summary p {
+  margin-top: 1.4rem;
+  font-size: clamp(1.07rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.summary address {
+  margin-top: .85rem;
+  color: var(--secondary);
+  font-size: .865rem;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+.summary address span { display: inline-block; }
+
+.summary address a {
+  display: inline-block;
+  color: var(--color);
+  text-underline-offset: .24em;
+  padding-block: .35rem;
+}
+
+.manage {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  padding: .78rem 1.35rem;
+  background: var(--color);
+  color: var(--workshop-base);
+  font-weight: 600;
+  text-decoration: none;
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+.manage:hover, .manage:focus-visible { background: white; }
+.manage:focus-visible { box-shadow: inset 0 0 0 4px #5573a5; }
+.body { max-width: 40rem; }
+.body section + section { margin-top: 2.25rem; }
+.body h2 { font-size: clamp(1.22rem, 1.6vw, 1.48rem); line-height: 1.28; letter-spacing: -.02em; }
+.body p { margin-top: .65rem; font-size: 1.0625rem; line-height: 1.72; color: #b6c3da; }
+.reader:is(:lang(zh), :lang(ja)) :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
+.reader:is(:lang(zh), :lang(ja)) p { line-height: 1.9; }
+
+@media (min-width: 960px) and (min-height: 850px) {
+  .summary { position: sticky; top: var(--top); }
+}
+
+@media (max-width: 959px) {
+  .reader {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 45rem;
+    padding: 8rem max(7vw, 1.5rem) 8rem;
+    gap: 2.5rem;
+  }
+  .summary h1 { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+  .summary p { margin-top: 1rem; }
+  .body p { font-size: 1rem; }
+  .body section + section { margin-top: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reader { animation: focus .48s ease-out; }
+  .manage { transition: background .18s; }
+}
+
+@keyframes focus {
+  from { opacity: .35; filter: blur(3px); }
+}

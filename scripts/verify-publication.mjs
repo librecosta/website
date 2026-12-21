@@ -3,7 +3,9 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join, relative } from 'node:path';
 import { projectPreviews } from '../src/components/project-previews.ts';
 import { cnCompliance } from '../src/site/cn-compliance.ts';
-import { homePage, pagePath, sitePages } from '../src/site/locale-contract.ts';
+import { operator } from '../src/site/operator.ts';
+import { serviceCopy } from '../src/site/copy/services/index.ts';
+import { homePage, isServicePage, pagePath, sitePages } from '../src/site/locale-contract.ts';
 import { baiduVerificationFile, llmsText, securityContact, securityLifetimeMs, securityTextPath } from '../src/site/publication-files.ts';
 import { indexingAllowed, pageAlternates, pageSeo, robotsText, sitemapXml, websiteSchema } from '../src/site/seo.ts';
 import windReview from './expanse-wind-review.json' with { type: 'json' };
@@ -188,9 +190,9 @@ function verifyCompliance(html, path, page, publication) {
 export async function verifyExport(directory, publication) {
   const indexing = indexingAllowed(publication);
   const routes = new Map(publication.publishedLocales.flatMap(locale =>
-    sitePages.map(page => [pagePath(page, locale, publication), { page, locale }]),
+    sitePages(publication.id).map(page => [pagePath(page, locale, publication), { page, locale }]),
   ));
-  const expectedCount = publication.id === 'cn' ? 8 : 24;
+  const expectedCount = publication.id === 'cn' ? 8 : 42;
   if (routes.size !== expectedCount) throw new Error(`Expected ${expectedCount} publication pages.`);
   const pages = new Set([...routes.keys()].map(path => `${path.slice(1)}index.html`));
   const allowedPages = new Set([...pages, ...fallbackPages, ...errorTemplates]);
@@ -240,6 +242,16 @@ export async function verifyExport(directory, publication) {
     const html = await readFile(join(directory, file), 'utf8');
     if (html.match(/<html\b[^>]*\blang="([^"]+)"/)?.[1] !== locale) {
       throw new Error(`Wrong language in ${file}.`);
+    }
+    if (isServicePage(page)) {
+      const main = decodeHtml(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');
+      const sections = serviceCopy[locale][page];
+      if (sections.length !== serviceCopy.en[page].length ||
+        sections.flat().some(text => !text.trim() || !main.includes(text)) ||
+        !main.includes(`href="mailto:${operator.email}"`) ||
+        (page === 'accounts' && !main.includes(`href="${operator.accountUrl}"`))) {
+        throw new Error(`Incomplete static service page in ${file}.`);
+      }
     }
     verifyPageSeo(html, path, page, locale, publication, indexing);
     verifyHtml(html, path, routes, files);

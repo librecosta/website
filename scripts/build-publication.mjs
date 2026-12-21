@@ -88,7 +88,7 @@ if (check) {
     const review = join(dist, 'seo-review', id);
     await mkdir(review, { recursive: true });
     const pagesForReview = Object.fromEntries(publication.publishedLocales.flatMap(locale =>
-      sitePages.map(page => [pagePath(page, locale, publication), pageAlternates(page, locale)]),
+      sitePages(publication.id).map(page => [pagePath(page, locale, publication), pageAlternates(page, locale)]),
     ));
     await Promise.all([
       writeFile(join(review, 'sitemap.xml'), sitemap),

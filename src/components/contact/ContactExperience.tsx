@@ -2,6 +2,8 @@
 
 import { useLayoutEffect } from 'react';
 import { animate, domAnimation, LazyMotion, m, useMotionValue, useReducedMotion } from 'motion/react';
+import { ServiceLinks } from '@/components/service/ServiceLinks';
+import { operator } from '@/site/operator';
 import { WorkshopFrame } from '@/components/WorkshopFrame';
 import { useSoftFocus } from '@/components/soft-focus';
 import { useSiteCopy, useSiteLocale } from '@/site/LocaleProvider';
@@ -10,7 +12,7 @@ import styles from './contact.module.css';
 
 export function ContactExperience() {
   const { contact: copy, shared } = useSiteCopy();
-  const { locale } = useSiteLocale();
+  const { locale, publication } = useSiteLocale();
   const reduced = useReducedMotion() === true;
   const clock = useMotionValue(1);
   const title = useSoftFocus(clock, 0, .72, 8, 13);
@@ -35,10 +37,11 @@ export function ContactExperience() {
             {copy.intro}
           </m.p>
           <m.div className={styles.channels} style={reduced ? undefined : links} data-contact-reveal>
-            <a className={styles.email} href="mailto:contact@librecosta.com" aria-label={copy.emailLabel}>contact@librecosta.com</a>
+            <a className={styles.email} href={`mailto:${operator.email}`} aria-label={copy.emailLabel}>{operator.email}</a>
             <a className={styles.x} href="https://x.com/LibreCostaHQ" target="_blank" rel="noopener noreferrer"
               aria-label={`@LibreCostaHQ${shared.newTab}`}>@LibreCostaHQ</a>
           </m.div>
+          {publication.id === 'intl' && <ServiceLinks />}
         </div>
       </main>
     </WorkshopFrame>

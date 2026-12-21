@@ -1,6 +1,13 @@
+import { operator } from '../operator.ts';
 import type { SiteCopy } from './types';
 
 export const zh = {
+  services: {
+    accounts: { title: 'LibreCosta 账号', description: '一个账号，连接 LibreCosta 的产品与服务。' },
+    privacy: { title: '隐私政策', description: '本政策说明我们在 LibreCosta 官网、LibreCosta 账号及明确引用本政策的服务中如何处理你的个人信息。' },
+    terms: { title: '服务条款', description: '本条款适用于 LibreCosta 官网、LibreCosta 账号及明确引用本条款的服务。' },
+    manage: '管理账号', effective: '生效日期', links: '账号与政策',
+  },
   shared: {
     language: '页面语言', pending: '未开放', navigation: '站点导航', home: 'LibreCosta 首页',
     social: '社交媒体', newTab: '（在新标签页打开）', blogNewTab: ' (opens in a new tab)',
@@ -39,7 +46,7 @@ export const zh = {
     opening: { brand: 'LibreCosta · 远岸开物', description: '独立软件、效率工具与数字体验', explore: '探索 LibreCosta' },
     studio: { label: '从实用软件，到创意体验', first: '我们从真实的需求出发，也始终为好奇心留下空间。', second: '每一个工具、每一次实验，都是让想法成为现实的更进一步。' },
     profile: {
-      title: 'About LibreCosta', brand: '品牌', operator: '运营主体', company: '成都远岸开物科技有限公司',
+      title: 'About LibreCosta', brand: '品牌', operator: '运营主体', company: operator.nameZh,
       first: 'LibreCosta 开发面向社群、创作者和开发者的软件产品，包括在线服务、效率工具和可自行部署的开源系统。同时，我们也投入网页交互、图形技术与数字体验的创作。',
       second: '我们在 GitHub 维护开源项目，并通过 GopherAtlas 分享技术文章、实验记录与工程实践。从软件的实际用途到实现过程中的设计取舍，这些作品与记录都是我们持续探索的一部分。',
     },
@@ -81,7 +88,7 @@ export const zh = {
       gopheratlas: { category: '技术出版', island: '页港', description: 'LibreCosta 团队的 Go 技术文章与实验笔记。', alt: '深色背景上的 GopherAtlas 品牌字标' },
     },
   },
-  contact: { title: 'CONTACT', intro: '不管是合作还是交流都欢迎您的来信。', emailLabel: 'contact@librecosta.com' },
+  contact: { title: 'CONTACT', intro: '不管是合作还是交流都欢迎您的来信。', emailLabel: operator.email },
   metadata: {
     world: 'LibreCosta 远岸开物官方网站。探索第一幕 The Expanse，沿苍白浅谷走向远方的城市与巨环。',
     about: '认识 LibreCosta 远岸开物，了解我们的独立软件、开源项目、交互作品与技术写作。',

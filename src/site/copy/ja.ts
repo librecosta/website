@@ -1,6 +1,13 @@
+import { operator } from '../operator.ts';
 import type { SiteCopy } from './types';
 
 export const ja = {
+  services: {
+    accounts: { title: 'LibreCosta Account', description: 'ひとつのアカウントで、LibreCosta の製品やサービスを利用できます。' },
+    privacy: { title: 'プライバシーポリシー', description: 'LibreCosta 公式サイト、LibreCosta Account、本ポリシーを明示的に参照するサービスでの個人情報の取り扱いについて説明します。' },
+    terms: { title: '利用規約', description: '本規約は LibreCosta 公式サイト、LibreCosta Account、本規約を明示的に参照するサービスに適用されます。' },
+    manage: 'アカウントを管理', effective: '発効日', links: 'アカウントと規約',
+  },
   shared: {
     language: '言語', pending: '未公開', navigation: 'サイト内ナビゲーション', home: 'LibreCosta のホーム',
     social: 'ソーシャルメディア', newTab: '（新しいタブで開きます）', blogNewTab: '（新しいタブで開きます）',
@@ -39,7 +46,7 @@ export const ja = {
     opening: { brand: 'LibreCosta', description: '作業を助けるツールとデジタル体験。', explore: 'LibreCosta を知る' },
     studio: { label: '実用的なソフトウェアから、創造的な体験へ', first: '実際のニーズから出発しながら、好奇心を働かせる余地も残します。', second: '一つひとつのツールや試みが、アイデアを実現へと近づけます。' },
     profile: {
-      title: 'LibreCosta について', brand: 'ブランド', operator: '運営会社', company: 'Chengdu Yuanan Kaiwu Technology Co., Ltd.',
+      title: 'LibreCosta について', brand: 'ブランド', operator: '運営会社', company: operator.name,
       first: 'LibreCosta は、コミュニティやクリエイター、開発者のためのソフトウェアをつくっています。オンラインサービスや作業を助けるツール、自分で運用できるオープンソースシステムまで手がけるかたわら、ウェブ上のインタラクションやグラフィックス技術、デジタル体験も探求しています。',
       second: 'GitHub でオープンソースプロジェクトをメンテナンスし、GopherAtlas で技術記事や実験、開発ノートを公開しています。そこには、つくったものと、開発の過程で下した判断を記録しています。',
     },
@@ -81,7 +88,7 @@ export const ja = {
       gopheratlas: { category: '技術メディア', island: 'ページ港', description: 'LibreCosta チームが公開する Go の技術記事と実験ノート。', alt: '暗い背景に GopherAtlas のワードマーク' },
     },
   },
-  contact: { title: 'お問い合わせ', intro: '協業のご相談も、ちょっとした意見交換も、お気軽にご連絡ください。', emailLabel: 'メールで問い合わせる · contact@librecosta.com' },
+  contact: { title: 'お問い合わせ', intro: '協業のご相談も、ちょっとした意見交換も、お気軽にご連絡ください。', emailLabel: `メールで問い合わせる · ${operator.email}` },
   metadata: {
     world: 'LibreCosta の最初のインタラクティブな幕、The Expanse を探索。',
     about: 'コミュニティ、クリエイター、開発者に向けてソフトウェアをつくる LibreCosta について。',

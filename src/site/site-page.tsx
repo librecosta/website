@@ -7,7 +7,7 @@ import { PublicationPreview } from './PublicationPreview';
 
 type Params = { params: Promise<{ locale: string }> };
 
-export function sitePage(page: SitePage, title: string, render: () => React.ReactNode) {
+export function sitePage(page: SitePage, title: string, render: (locale: Locale) => React.ReactNode) {
   function metadata(locale: Locale): Metadata {
     if (!publication.publishedLocales.includes(locale)) return { title: `${title} · Internal Preview | LibreCosta` };
     return pageSeo(page, locale, publication);
@@ -21,11 +21,10 @@ export function sitePage(page: SitePage, title: string, render: () => React.Reac
 
   return {
     Page: () => publication.publishedLocales.includes(publication.defaultLocale)
-      ? render() : <PublicationPreview route={page} title={title} />,
+      ? render(publication.defaultLocale) : <PublicationPreview route={page} title={title} />,
     metadata: metadata(publication.defaultLocale),
     LocalizedPage: async (props: Params) => {
-      await localizedLocale(props);
-      return render();
+      return render(await localizedLocale(props));
     },
     localizedMetadata: async (props: Params) => metadata(await localizedLocale(props)),
   };

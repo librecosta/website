@@ -1,6 +1,6 @@
 # Dual-region static publication
 
-Both deployments use the same Next.js static export. CN exports eight pages in Chinese and English. INTL exports 24 pages in six languages. Both include a separate `404.html`. The default locale uses unprefixed paths. Internal navigation and language selection stay on the serving origin. The site switch follows the [regional route matrix](publication-routing.md).
+Both deployments use the same Next.js static export. CN exports eight pages in Chinese and English. INTL exports 42 pages in six languages. Both include a separate `404.html`. The default locale uses unprefixed paths. Internal navigation and language selection stay on the serving origin. The site switch follows the [regional route matrix](publication-routing.md).
 
 | Region | Default locale | Build | Static directory | Production origin |
 | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The build checks page counts, languages, local HTML references, required runtime
 
 For public delivery, check both HTTPS origins, a prefixed route with and without its trailing slash, missing routes and assets for HTTP 404, and GLB, WASM and audio payloads. Check that fixed-name assets revalidate following a new deployment.
 
-The release exports and `check:release` passed for both regions, covering 8 CN and 24 INTL pages. The sitemap counts are 4 and 20 respectively. This verifies the build artifacts; public HTTPS availability is a separate check.
+The release exports and `check:release` passed for both regions, covering 8 CN and 42 INTL pages. The sitemap counts are 4 and 38 respectively. This verifies the build artifacts; public HTTPS availability is a separate check.
 
 During P2, Windows builds and a clean Linux x86-64 container build passed. The Linux run used Node 24.18.0 and pnpm 12.8.1 with the frozen lockfile. Each Git-only export contained 208 files (about 17.8 MB). The largest file was `gopher-atlas.glb` at 1,873,704 bytes. Cloudflare's local emulator served the INTL artifact with canonical directory redirects, correct MIME types and actual 404 responses. Its packaging dry run also passed.
 
@@ -71,7 +71,7 @@ During P2, desktop Chromium loaded the WORLD scene, played the committed music, 
 
 ## Production search metadata
 
-Production indexing is enabled in `config/publications/indexing.ts`. Both exports allow crawling and advertise their production sitemap in `robots.txt`. Canonical and hreflang follow the logical page. Chinese canonicals belong to CN. English, Japanese, German, French and Spanish canonicals belong to INTL. `x-default` points to the corresponding English INTL page. Only the preferred URLs enter each region's sitemap. The home page of each region includes Organization and WebSite JSON-LD. The exported 404, 4xx and 5xx documents retain `noindex`. A separate `dist/seo-review/<region>/` directory records the metadata targets for inspection. [Google localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
+Production indexing is enabled in `config/publications/indexing.ts`. Both exports allow crawling and advertise their production sitemap in `robots.txt`. Canonical and hreflang follow the logical page. Chinese canonicals for shared pages belong to CN. All six languages of the account and legal pages belong to INTL. English, Japanese, German, French and Spanish canonicals belong to INTL. `x-default` points to the corresponding English INTL page. Only the preferred URLs enter each region's sitemap. The home page of each region includes Organization and WebSite JSON-LD. The exported 404, 4xx and 5xx documents retain `noindex`. A separate `dist/seo-review/<region>/` directory records the metadata targets for inspection. [Google localized versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
 Keep any directly hosted release-candidate builds behind access controls. The regional build commands above generate the production SEO output even when served on localhost.
 

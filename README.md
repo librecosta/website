@@ -44,6 +44,8 @@ pnpm preview
 
 Run `pnpm preview cn` or `pnpm preview intl` to serve the corresponding export. Run `pnpm check:release cn` or `pnpm check:release intl` after building and before publishing. CN includes Chinese and English. INTL includes all six languages. See the [publication contract](docs/publication-routing.md) and [deployment settings and release prerequisites](docs/publication-deployment.md).
 
+The international CONTACT page links to LibreCosta Account (`/accounts/`), the Privacy Policy (`/privacy/`) and the Terms of Service (`/terms/`). Use `pnpm build:intl` and `pnpm preview intl` to review them.
+
 ## Project documentation
 
 - [Agent entry point](AGENTS.md), [architecture](.agents/architecture.md), and [collaboration playbook](.agents/playbook.md)
